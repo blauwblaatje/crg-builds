@@ -1,0 +1,13 @@
+# CRG listens on 8000; this lets http://scoreboard.local/ work without :8000
+table inet crg_port80
+delete table inet crg_port80
+table inet crg_port80 {
+	chain prerouting {
+		type nat hook prerouting priority dstnat;
+		tcp dport 80 redirect to :8000
+	}
+	chain output {
+		type nat hook output priority -100;
+		oif "lo" tcp dport 80 redirect to :8000
+	}
+}

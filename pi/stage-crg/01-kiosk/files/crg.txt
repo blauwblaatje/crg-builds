@@ -1,0 +1,10 @@
+# CRG Scoreboard settings, read at every boot.
+# Edit this file on the card's boot partition from any computer.
+
+# Show the scoreboard full screen on this Pi's screen: yes or no.
+# With no, the Pi only runs the scoreboard for other devices.
+KIOSK=yes
+
+# The page to show. This Pi's own main display by default; it can also be
+# another page, or a scoreboard on another computer.
+KIOSK_URL=http://localhost:8000/views/standard/

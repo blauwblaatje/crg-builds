@@ -1,0 +1,30 @@
+#!/bin/sh
+# First boot: makes the CRG-DATA partition fill the rest of the stick. The
+# image has it small; .grow on it marks that this hasn't happened yet. The
+# files on it (crg.txt with Wi-Fi details) are kept.
+set -eu
+part=$(readlink -f /dev/disk/by-label/CRG-DATA)
+disk=/dev/$(lsblk -no pkname "$part")
+num=$(cat "/sys/class/block/$(basename "$part")/partition")
+tmp=/run/crg-grow
+mkdir -p "$tmp/mnt" "$tmp/keep"
+mount -o ro "$part" "$tmp/mnt"
+if [ ! -e "$tmp/mnt/.grow" ]; then
+    umount "$tmp/mnt"
+    exit 0
+fi
+cp -R "$tmp/mnt/." "$tmp/keep/"
+rm -f "$tmp/keep/.grow"
+umount "$tmp/mnt"
+
+echo "CRG-DATA: growing $part to the end of $disk"
+# also moves the backup GPT from where the image ended to the end of the stick
+echo ", +" | sfdisk --no-reread --force -N "$num" "$disk"
+partx -u -n "$num" "$disk"
+udevadm settle
+mkfs.vfat -F 32 -n CRG-DATA "$part"
+udevadm settle
+mount "$part" "$tmp/mnt"
+cp -R "$tmp/keep/." "$tmp/mnt/"
+umount "$tmp/mnt"
+rm -rf "$tmp"

@@ -1,0 +1,16 @@
+[Unit]
+Description=CRG Scoreboard
+After=network.target
+RequiresMountsFor=/var/lib/crg
+
+[Service]
+User=crg
+Group=crg
+WorkingDirectory=/opt/crg
+ExecStartPre=/opt/crg/bin/crg-seed.sh /opt/crg /var/lib/crg
+ExecStart=/usr/bin/java -Done-jar.silent=true -Dorg.eclipse.jetty.server.LEVEL=WARN -jar lib/crg-scoreboard.jar --nogui --port=8000
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

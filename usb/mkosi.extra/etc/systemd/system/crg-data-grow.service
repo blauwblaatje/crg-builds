@@ -1,0 +1,14 @@
+[Unit]
+Description=Make CRG-DATA fill the USB stick
+DefaultDependencies=no
+Requires=dev-disk-by\x2dlabel-CRG\x2dDATA.device
+After=dev-disk-by\x2dlabel-CRG\x2dDATA.device
+Before=var-lib-crg.mount local-fs.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/local/sbin/crg-data-grow
+
+[Install]
+WantedBy=local-fs.target

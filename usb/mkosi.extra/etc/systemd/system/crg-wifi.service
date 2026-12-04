@@ -1,0 +1,12 @@
+[Unit]
+Description=Wi-Fi from crg.txt
+RequiresMountsFor=/var/lib/crg
+Before=NetworkManager.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/local/sbin/crg-wifi
+
+[Install]
+WantedBy=multi-user.target

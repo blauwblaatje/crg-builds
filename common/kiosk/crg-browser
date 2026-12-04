@@ -1,0 +1,34 @@
+#!/bin/sh
+# Shows the page from crg.txt full screen, and again whenever the browser
+# closes. Runs inside labwc, started by crg-kiosk.service.
+# "crg-browser --enabled" only tells whether the kiosk is switched on.
+# CRG_CONFIG is where crg.txt is: the boot partition on a Pi, the CRG-DATA
+# partition on the USB stick.
+
+config=${CRG_CONFIG:-/boot/firmware/crg.txt}
+
+setting() {
+    v=$(tr -d '\r' < "$config" 2>/dev/null | sed -n "s/^[[:space:]]*$1[[:space:]]*=[[:space:]]*//p" | tail -n 1)
+    echo "${v:-$2}"
+}
+
+if [ "${1:-}" = "--enabled" ]; then
+    case "$(setting KIOSK yes)" in
+        [Nn]*|0|[Oo][Ff][Ff]) exit 1 ;;
+        *) exit 0 ;;
+    esac
+fi
+
+url=$(setting KIOSK_URL http://localhost:8000/views/standard/)
+prefs="$HOME/.config/chromium/Default/Preferences"
+
+# wait for the scoreboard to answer
+until curl -s -o /dev/null --max-time 5 "$url"; do sleep 2; done
+
+while true; do
+    # no "restore pages" bar after a power cut
+    [ -f "$prefs" ] && sed -i 's/"exited_cleanly":false/"exited_cleanly":true/; s/"exit_type":"[^"]*"/"exit_type":"Normal"/' "$prefs"
+    chromium --kiosk --ozone-platform=wayland --noerrdialogs --disable-infobars --no-first-run \
+        --password-store=basic --disable-features=Translate --check-for-update-interval=31536000 "$url"
+    sleep 2
+done

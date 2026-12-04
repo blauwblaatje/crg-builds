@@ -1,0 +1,13 @@
+config/autosave
+logs
+html/images/fullscreen
+html/images/sponsor_banner
+html/images/teamlogo
+html/videos/fullscreen
+html/custom/nso
+html/custom/settings
+html/custom/view
+html/custom/overlay
+html/themes/custom
+html/game-data/json
+html/game-data/xlsx

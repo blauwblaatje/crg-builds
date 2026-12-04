@@ -1,0 +1,9 @@
+# pi-gen settings for the CRG Scoreboard image (see pi-gen's README for all options)
+IMG_NAME=crg-scoreboard
+PI_GEN_RELEASE="CRG Scoreboard"
+RELEASE=trixie
+STAGE_LIST="stage0 stage1 stage2 stage-crg"
+DEPLOY_COMPRESSION=xz
+TARGET_HOSTNAME=scoreboard
+ENABLE_SSH=0
+# build.sh adds CRG_VERSION from ../crg-version

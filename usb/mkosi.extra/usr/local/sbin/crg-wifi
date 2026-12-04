@@ -1,0 +1,32 @@
+#!/bin/sh
+# Makes a NetworkManager connection from WIFI_NAME and WIFI_PASSWORD in
+# crg.txt on CRG-DATA. The system is read-only, so this runs at every boot.
+set -eu
+config=/var/lib/crg/crg.txt
+setting() {
+    tr -d '\r' < "$config" 2>/dev/null | sed -n "s/^[[:space:]]*$1[[:space:]]*=[[:space:]]*//p" | tail -n 1
+}
+name=$(setting WIFI_NAME)
+password=$(setting WIFI_PASSWORD)
+file=/etc/NetworkManager/system-connections/crg-wifi.nmconnection
+rm -f "$file"
+[ -n "$name" ] || exit 0
+umask 077
+{
+    echo "[connection]"
+    echo "id=crg-wifi"
+    echo "type=wifi"
+    echo "autoconnect=true"
+    echo "[wifi]"
+    echo "mode=infrastructure"
+    echo "ssid=$name"
+    if [ -n "$password" ]; then
+        echo "[wifi-security]"
+        echo "key-mgmt=wpa-psk"
+        echo "psk=$password"
+    fi
+    echo "[ipv4]"
+    echo "method=auto"
+    echo "[ipv6]"
+    echo "method=auto"
+} > "$file"

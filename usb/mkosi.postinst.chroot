@@ -1,0 +1,11 @@
+#!/bin/sh
+# Runs inside the image after the packages are installed.
+set -eu
+useradd --system --uid 990 --user-group --home-dir /var/lib/crg --no-create-home --shell /usr/sbin/nologin crg
+useradd --create-home --shell /usr/sbin/nologin --groups video,render,input,audio crgkiosk
+mkdir -p /var/lib/crg
+# NetworkManager runs the network; networkd's wait-online would hold up the boot for 2 minutes
+systemctl disable systemd-networkd.service systemd-networkd.socket systemd-networkd-wait-online.service 2>/dev/null || true
+systemctl mask systemd-networkd-wait-online.service
+systemctl enable NetworkManager avahi-daemon crg-data-grow crg-wifi var-lib-crg.mount \
+    crg crg-port80 crg-kiosk

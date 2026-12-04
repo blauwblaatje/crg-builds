@@ -1,0 +1,12 @@
+[Unit]
+Description=CRG-DATA partition
+
+[Mount]
+What=/dev/disk/by-label/CRG-DATA
+Where=/var/lib/crg
+Type=vfat
+# flush: write at once, so pulling the stick out loses as little as possible
+Options=uid=990,gid=990,umask=022,flush,noatime,nofail
+
+[Install]
+WantedBy=local-fs.target

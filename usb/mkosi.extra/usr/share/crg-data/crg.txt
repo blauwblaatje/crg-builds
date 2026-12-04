@@ -1,0 +1,14 @@
+# CRG Scoreboard settings, read at every start.
+# Edit this file on the CRG-DATA drive from any computer.
+
+# Wi-Fi to join. Leave empty when a network cable is used.
+WIFI_NAME=
+WIFI_PASSWORD=
+
+# Show the scoreboard full screen on this computer: yes or no.
+# With no, the computer only runs the scoreboard for other devices.
+KIOSK=yes
+
+# The page to show. The main display by default; it can also be another
+# page, or a scoreboard on another computer.
+KIOSK_URL=http://localhost:8000/views/standard/

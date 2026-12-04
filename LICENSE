@@ -1,0 +1,9 @@
+Copyright (C) 2026 The CRG Scoreboard builds contributors
+
+These build files are licensed under either the GNU General Public License
+version 3 (or later), or the Apache License 2.0, at your option, the same as
+the CRG ScoreBoard itself. The full texts are in COPYING-GPL and COPYING-AL.
+
+The images made with them contain the CRG ScoreBoard (see its own COPYING,
+NOTICE and LICENSES files in /opt/crg), Raspberry Pi OS and other software,
+each under its own license.
