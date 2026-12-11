@@ -13,6 +13,8 @@ git -C "$work" checkout -q --force "$PI_GEN_REF"
 git -C "$work" clean -q -fdx -e work -e deploy
 
 cp -a stage-crg "$work/"
+# git keeps no empty folders: 00-crg/files only exists in a working copy
+mkdir -p "$work/stage-crg/00-crg/files" "$work/stage-crg/01-kiosk/files"
 cp -a ../common "$work/stage-crg/00-crg/files/common"
 cp -a ../common "$work/stage-crg/01-kiosk/files/common"
 python3 ../common/kiosk/make-blank-cursor.py "$work/stage-crg/01-kiosk/files/icons"
