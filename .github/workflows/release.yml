@@ -71,10 +71,15 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
+      # only the images: the docker job's build record artifact can't be downloaded with download-artifact
       - uses: actions/download-artifact@v4
         with:
+          name: pi
           path: out
-          merge-multiple: true
+      - uses: actions/download-artifact@v4
+        with:
+          name: usb
+          path: out
       - name: Pi Imager list
         run: |
           img=$(ls out/image_*crg-scoreboard*.img.xz)
