@@ -1,0 +1,6 @@
+A CRG zip built from source, for a local Docker build.
+
+Put it here as crg.zip (for example the zip `ant zip` makes in release/ of a
+scoreboard checkout) and the Docker image is built from it instead of the
+release download. CRG_VERSION is then only used for the image's label.
+Zips in this folder are not committed.

@@ -1,3 +1,4 @@
 *
 !common/
 !docker/entrypoint.sh
+!dist/

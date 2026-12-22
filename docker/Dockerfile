@@ -1,6 +1,8 @@
 # CRG Scoreboard in a container.
 # Build from the repository root:
 #   docker build -f docker/Dockerfile --build-arg CRG_VERSION=$(cat crg-version) -t crg .
+# With dist/crg.zip present, CRG comes from that zip (a build from source)
+# instead of the release download; CRG_VERSION then only sets the label.
 
 # Unpacking happens on the build machine, so the image for other platforms
 # needs no emulation: its stage only copies files.
@@ -9,9 +11,10 @@ ARG CRG_VERSION
 RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates curl unzip \
     && rm -rf /var/lib/apt/lists/*
 COPY common/ /src/
+COPY dist/ /dist/
 RUN test -n "$CRG_VERSION" \
-    && curl -fsSL -o /tmp/crg.zip \
-       "https://github.com/rollerderby/scoreboard/releases/download/${CRG_VERSION}/crg-scoreboard_${CRG_VERSION}.zip" \
+    && if [ -f /dist/crg.zip ]; then cp /dist/crg.zip /tmp/crg.zip; else curl -fsSL -o /tmp/crg.zip \
+       "https://github.com/rollerderby/scoreboard/releases/download/${CRG_VERSION}/crg-scoreboard_${CRG_VERSION}.zip"; fi \
     && /src/crg-install.sh /tmp/crg.zip /opt/crg /data \
     && mkdir -p /data
 COPY docker/entrypoint.sh /opt/crg/bin/
